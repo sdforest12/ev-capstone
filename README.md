@@ -1,6 +1,8 @@
 # What Drives U.S. Electric Vehicle Sales? Forecasting Demand Through the 2025 Tax-Credit Shock
 
 BDA 600 Big Data Analytics Capstone, San Diego State University Global Campus, Fall 2026
+
+
 Abraham H. Cho · Instructors: Dr. Gabriela Fernandez and Dr. Ming-Hsiang Tsou
 
 - **Project website:** https://sdforest12.github.io/ev-capstone/
