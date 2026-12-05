@@ -1,0 +1,260 @@
+<title>What Drives U.S. EV Sales?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a deep-teal hero carrying the 2025 rush-and-drop chart, then one reading column of findings with figures on paper cards */
+:root{
+  --ink:#10201f; --ink-2:#4a5a58; --paper:#f7f8f6; --card:#ffffff; --rule:#d9e0dd;
+  --teal:#0f3d3e; --teal-ink:#e8f1ef; --green:#0f9d6b; --red:#c8414a; --bar:#7fa9a3;
+  --display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ink:#e6ecea; --ink-2:#a9b6b3; --paper:#0d1716; --card:#15211f; --rule:#2a3836;
+  --teal:#0b2b2c; --teal-ink:#e8f1ef; --green:#34c48f; --red:#e3646b; --bar:#5d8a84; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ink:#e6ecea; --ink-2:#a9b6b3; --paper:#0d1716; --card:#15211f; --rule:#2a3836;
+  --teal:#0b2b2c; --teal-ink:#e8f1ef; --green:#34c48f; --red:#e3646b; --bar:#5d8a84; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.65 var(--body);margin:0}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--teal);color:var(--teal-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);padding-bottom:2.5rem}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 .75rem}
+h1{font:700 clamp(2rem,5vw,3.2rem)/1.1 var(--display);margin:0 0 .5rem;text-wrap:balance}
+.sub{font:500 1.15rem/1.4 var(--display);font-style:italic;color:#8fe0bd;margin:0 0 1.5rem}
+.byline{font-size:.92rem;opacity:.85;margin:0 0 2rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:2rem;align-items:end}
+@media (max-width:720px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.chart{min-width:0}
+.chart svg{width:100%;height:auto;display:block}
+.chart-cap{font:12px/1.4 var(--mono);opacity:.75;margin-top:.5rem}
+.callouts{display:grid;gap:1.1rem}
+.callout .n{font:700 2.1rem/1 var(--display);font-variant-numeric:tabular-nums}
+.callout .n.up{color:#8fe0bd}.callout .n.down{color:#ff9aa0}
+.callout .t{font-size:.86rem;opacity:.85;line-height:1.4;margin-top:.25rem}
+main{padding-block:2.5rem 3rem}
+section{margin-bottom:3rem}
+h2{font:700 1.7rem/1.2 var(--display);margin:0 0 .75rem;text-wrap:balance}
+h3{font:600 1.05rem/1.3 var(--body);margin:1.5rem 0 .4rem}
+p{margin:0 0 1rem;max-width:68ch}
+.lead{font-size:1.08rem}
+.rq{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.rq li{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:.5rem;align-items:baseline}
+.rq b{font:500 .85rem var(--mono);color:var(--green)}
+figure{margin:1.25rem 0 1.5rem;background:#ffffff;border:1px solid var(--rule);border-radius:6px;padding:.75rem}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.85rem;color:#4a5a58;margin-top:.5rem}
+.finding{border-top:1px solid var(--rule);padding-top:1.25rem;margin-top:1.75rem}
+.finding .k{font:500 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:0 0 .3rem}
+.tbl{overflow-x:auto;margin:1rem 0 1.25rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--ink-2);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.best td{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}
+@media (max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border:1px solid var(--rule);border-radius:6px;padding:1rem;background:var(--card)}
+.step .k{font:500 .78rem var(--mono);color:var(--green);margin:0 0 .3rem}
+.step h3{margin:0 0 .3rem}
+.step p{font-size:.9rem;margin:0}
+.swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+@media (max-width:620px){.swot{grid-template-columns:minmax(0,1fr)}}
+.sw{border-radius:6px;padding:1rem 1.1rem;background:var(--card);border:1px solid var(--rule)}
+.sw h3{margin:0 0 .4rem;font:700 1.15rem var(--display)}
+.sw ul{margin:0;padding-left:1.1rem;font-size:.9rem}
+.sw.s h3{color:var(--green)}.sw.w h3{color:var(--red)}.sw.o h3{color:var(--green)}.sw.t h3{color:var(--red)}
+.sw small{display:block;font:500 .72rem var(--mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem}
+.note{font-size:.88rem;color:var(--ink-2)}
+footer{border-top:1px solid var(--rule);padding-block:1.5rem 2.5rem;font-size:.85rem;color:var(--ink-2)}
+footer p{max-width:none}
+a{color:var(--green)}
+a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.refs{font-size:.85rem;color:var(--ink-2);padding-left:1.1rem}
+.refs li{margin-bottom:.35rem}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">BDA 600 Capstone · SDSU Global Campus · Fall 2026</p>
+    <h1>What Drives U.S. Electric Vehicle Sales?</h1>
+    <p class="sub">Forecasting demand through the 2025 tax-credit shock</p>
+    <p class="byline">Abraham H. Cho · Instructors: Dr. Gabriela Fernandez and Dr. Ming-Hsiang Tsou</p>
+    <div class="hero-grid">
+      <div class="chart" aria-label="Quarterly U.S. battery-electric vehicle registrations, 2023 Q1 to 2026 Q3">
+        <svg id="heroChart" viewBox="0 0 600 260" role="img"></svg>
+        <div class="chart-cap">Quarterly U.S. BEV registrations, thousands. Source: Ember (2026).</div>
+      </div>
+      <div class="callouts">
+        <div class="callout"><div class="n up">+26%</div><div class="t">Rush before the federal credit ended on Sept 30, 2025</div></div>
+        <div class="callout"><div class="n down">−40%</div><div class="t">Sales after the credit ended, versus the expected path</div></div>
+        <div class="callout"><div class="n">+14%</div><div class="t">BEV sales for each extra $1 per gallon of gasoline</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="question">
+    <h2>The question</h2>
+    <p class="lead">U.S. battery-electric vehicle (BEV) sales grew more than 50% a year from 2021 to 2023, then stalled. When the $7,500 federal clean vehicle credit ended for vehicles acquired after September 30, 2025, buyers rushed in, and the next quarter was less than half as large. This project asks what really drives EV demand, and whether forecasting models can be trusted when policy changes suddenly.</p>
+    <ul class="rq">
+      <li><b>RQ1</b><span>Which economic, market and policy factors are most strongly linked to U.S. BEV sales?</span></li>
+      <li><b>RQ2</b><span>Which forecasting approach, from simple baselines to machine learning, is most accurate?</span></li>
+      <li><b>RQ3</b><span>How did each model handle the 2025 rush and the drop after the credit ended?</span></li>
+      <li><b>RQ4</b><span>What might 2027 look like under different gasoline prices?</span></li>
+    </ul>
+  </section>
+
+  <section id="data">
+    <h2>Data</h2>
+    <p>All data are free and public. Monthly values were combined into 63 quarters, from 2011 Q1 to 2026 Q3, with no missing values.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Variable</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>BEV, plug-in hybrid and total new-vehicle registrations</td><td>Ember, Monthly EV Sales Data (U.S.)</td></tr>
+        <tr><td>Gasoline price ($/gallon)</td><td>FRED APU000074714</td></tr>
+        <tr><td>60-month new-car loan rate (%)</td><td>FRED RIFLPBCIANM60NM</td></tr>
+        <tr><td>Consumer sentiment</td><td>FRED UMCSENT (University of Michigan)</td></tr>
+        <tr><td>Unemployment rate (%)</td><td>FRED UNRATE</td></tr>
+        <tr><td>Total vehicle sales (millions, annual rate)</td><td>FRED TOTALSA</td></tr>
+        <tr><td>Cross-check of recent quarters</td><td>Cox Automotive / Kelley Blue Book EV Sales Reports</td></tr>
+        <tr><td>Policy dates</td><td>IRS; Inflation Reduction Act (2022); Public Law 119-21 (2025)</td></tr>
+      </tbody>
+    </table></div>
+    <figure>
+      <img src="fig1_ev_quarterly.png" alt="Stacked bars of U.S. BEV and plug-in hybrid registrations by quarter from 2011 to 2026 Q3, rising sharply after 2020, peaking in 2025 Q3 and dropping in 2025 Q4.">
+      <figcaption>Fifteen years of U.S. EV registrations. Growth flattened in 2024–2025 before the 2025 Q3 rush and the drop that followed.</figcaption>
+    </figure>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+    <p>Eight models were trained on 2013–2023 (44 quarters) and tested on 2024 Q1 – 2026 Q3 (11 quarters), which includes the slowdown, the rush and the drop.</p>
+    <div class="steps">
+      <div class="step"><p class="k">Family 1</p><h3>Baselines</h3><p>Seasonal naive, drift, log-linear trend and a logistic S-curve.</p></div>
+      <div class="step"><p class="k">Family 2</p><h3>Regression with drivers</h3><p>ARIMAX and ridge regression, using the five economic drivers and seasonality.</p></div>
+      <div class="step"><p class="k">Family 3</p><h3>Machine learning</h3><p>XGBoost and a one-hidden-layer neural network written from scratch in NumPy.</p></div>
+    </div>
+    <p>Every model faced two tests. In the <strong>fixed-origin</strong> test, each model was trained once at the end of 2023 and forecast all 11 test quarters. In the <strong>rolling</strong> test, each model was refit every quarter and forecast one quarter ahead.</p>
+  </section>
+
+  <section id="findings">
+    <h2>Findings</h2>
+
+    <div class="finding">
+      <p class="k">Finding 1 · RQ1</p>
+      <h3>Policy moved sales far more than any economic driver</h3>
+      <p>The pre-deadline rush lifted 2025 Q3 registrations about 26% above the expected level. After the credit ended, sales ran about 40% below the expected path. Among economic drivers, gasoline prices and the size of the overall car market mattered most. Loan rates, unemployment and consumer sentiment showed no clear effect.</p>
+      <figure>
+        <img src="fig5_effects.png" alt="Dot and whisker chart: credit ended −40.1%, pre-expiry rush +26.5%, gasoline +14.2% per dollar, total vehicle market +4.4%, auto-loan rate +3.3%, unemployment −2.2%, consumer sentiment −0.2%.">
+        <figcaption>Estimated effects on quarterly BEV registrations from the full-sample ARIMAX model, 2013 Q1 – 2026 Q3, with 90% confidence intervals.</figcaption>
+      </figure>
+    </div>
+
+    <div class="finding">
+      <p class="k">Finding 2 · RQ2 and RQ3</p>
+      <h3>Trained at the end of 2023, the simplest model won</h3>
+      <p>Every model built at the end of 2023 over-forecast, because the fast growth of 2021–2023 did not continue. The seasonal naive model, which simply repeats last year's pattern, had the lowest error. No model could foresee the 2025 rush or drop, because nothing like it was in the training data.</p>
+      <figure>
+        <img src="fig3_fixed_origin.png" alt="Line chart of actual BEV registrations against fixed-origin forecasts from 2024 to 2026; ARIMAX, XGBoost and the neural network rise well above actual sales, while seasonal naive stays close.">
+        <figcaption>Fixed-origin forecasts against actual registrations.</figcaption>
+      </figure>
+    </div>
+
+    <div class="finding">
+      <p class="k">Finding 3 · RQ2</p>
+      <h3>Updating the model matters more than choosing the model</h3>
+      <p>Refitting every quarter cut ARIMAX's error from 71% to 20% and XGBoost's from 60% to 20%. Once refit, ARIMAX, ridge and XGBoost were nearly tied, and XGBoost handled the shock quarters best.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Model</th><th>Fixed origin MAPE</th><th>Rolling MAPE</th><th>Rolling MAPE, shock quarters</th></tr></thead>
+        <tbody>
+          <tr class="best"><td>ARIMAX</td><td class="num">71.3%</td><td class="num">19.8%</td><td class="num">35.1%</td></tr>
+          <tr><td>Ridge regression</td><td class="num">119.1%</td><td class="num">20.1%</td><td class="num">34.9%</td></tr>
+          <tr><td>XGBoost</td><td class="num">60.1%</td><td class="num">20.1%</td><td class="num">29.4%</td></tr>
+          <tr><td>Seasonal naive</td><td class="num">15.6%</td><td class="num">23.1%</td><td class="num">42.6%</td></tr>
+          <tr><td>Drift</td><td class="num">125.4%</td><td class="num">24.5%</td><td class="num">37.9%</td></tr>
+          <tr><td>Neural network (own)</td><td class="num">71.4%</td><td class="num">24.6%</td><td class="num">40.3%</td></tr>
+          <tr><td>S-curve</td><td class="num">109.8%</td><td class="num">26.1%</td><td class="num">37.6%</td></tr>
+          <tr><td>Log-linear trend</td><td class="num">49.7%</td><td class="num">42.2%</td><td class="num">78.9%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">MAPE: mean absolute percentage error over the 11 test quarters (lower is better). Shock quarters: 2025 Q3 – 2026 Q3.</p>
+    </div>
+
+    <div class="finding">
+      <p class="k">Finding 4 · RQ4</p>
+      <h3>2027: gas prices shift the outlook by about 270,000 vehicles</h3>
+      <p>With no federal credit and other drivers held at their 2026 Q3 values, the model puts 2027 BEV registrations at about 1.04 million with $3.25 gas, 1.19 million with $4.25 gas and 1.32 million with $5.00 gas. For comparison, 2025 had about 1.26 million. These scenarios assume long-run growth resumes; if the 2024–2025 slowdown lasts, actual sales could come in lower.</p>
+      <figure>
+        <img src="fig6_scenarios.png" alt="Line chart of actual BEV registrations from 2024 to 2026 Q3 and three scenario lines to 2027 Q4 for $3.25, $4.25 and $5.00 gasoline, all staying below the 2025 Q3 peak.">
+        <figcaption>Scenario forecasts to 2027 Q4. Shaded band: 80% interval for the current-gas scenario.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="swot">
+    <h2>SWOT analysis</h2>
+    <div class="swot">
+      <div class="sw s"><small>Internal · helpful</small><h3>Strengths</h3><ul><li>Free, public, regularly updated data, cross-checked against Kelley Blue Book</li><li>Eight models under one fair test</li><li>Two test designs: fixed origin and rolling</li><li>Fully reproducible Python pipeline</li></ul></div>
+      <div class="sw w"><small>Internal · harmful</small><h3>Weaknesses</h3><ul><li>Only 44 training quarters</li><li>Each policy event appears once</li><li>National totals hide state and model differences</li><li>Registrations run 5–9% below sales estimates since 2025 Q4</li></ul></div>
+      <div class="sw o"><small>External · helpful</small><h3>Opportunities</h3><ul><li>State-level data, such as California, for more variation</li><li>Add EV prices, model count and charging stations</li><li>Monthly data would triple the sample</li><li>Useful to automakers, utilities and planners</li></ul></div>
+      <div class="sw t"><small>External · harmful</small><h3>Threats</h3><ul><li>New policy changes, such as tariffs or state incentives</li><li>Data revisions</li><li>Gas prices are hard to forecast themselves</li><li>Forecasts age quickly after a structural break</li></ul></div>
+    </div>
+    <p><strong>From SWOT to action:</strong> the reproducible pipeline makes it easy to add state-level and monthly data, which directly addresses the small-sample weakness. Because policy is the biggest threat, forecasts should be presented as scenarios and updated every quarter.</p>
+  </section>
+
+  <section id="takeaways">
+    <h2>What this means</h2>
+    <p><strong>For planners:</strong> treat announced policy deadlines as scenarios, not something a model will learn on its own. A sudden end to an incentive produces a rush followed by a slump.</p>
+    <p><strong>For forecasters:</strong> always compare against a simple benchmark, refit as new data arrive, and show uncertainty honestly.</p>
+    <p><strong>For policymakers:</strong> incentive changes move EV demand quickly and strongly; a gradual phase-out could reduce the swings.</p>
+  </section>
+
+  <section id="video">
+    <h2>Presentation video</h2>
+    <p>Watch the 2–3 minute project video: <a href="https://www.youtube.com/" target="_blank" rel="noopener">[ADD YOUTUBE LINK]</a></p>
+  </section>
+
+  <section id="refs">
+    <h2>Key references</h2>
+    <ol class="refs">
+      <li>Bushnell, J. B., Muehlegger, E., &amp; Rapson, D. S. (2022). <em>Energy prices and electric vehicle adoption</em> (NBER Working Paper No. 29842).</li>
+      <li>Clinton, B. C., &amp; Steinberg, D. C. (2019). Providing the spark: Impact of financial incentives on battery electric vehicle adoption. <em>Journal of Environmental Economics and Management, 98</em>, 102255.</li>
+      <li>Cox Automotive. (2025, 2026). <em>Kelley Blue Book electric vehicle sales reports</em>, Q3 2025, Q4 2025 and Q3 2026.</li>
+      <li>Ember. (2026). <em>Monthly EV sales data</em> [Data set].</li>
+      <li>Hyndman, R. J., &amp; Athanasopoulos, G. (2021). <em>Forecasting: Principles and practice</em> (3rd ed.). OTexts.</li>
+      <li>Internal Revenue Service. (2025). FAQs for modification of sections 25C, 25D, 25E, 30C, 30D, 45L, 45W and 179D under Public Law 119-21.</li>
+      <li>Jenn, A., Springel, K., &amp; Gopal, A. R. (2018). Effectiveness of electric vehicle incentives in the United States. <em>Energy Policy, 119</em>, 349–356.</li>
+      <li>Makridakis, S., Spiliotis, E., &amp; Assimakopoulos, V. (2018). Statistical and machine learning forecasting methods: Concerns and ways forward. <em>PLOS ONE, 13</em>(3), e0194889.</li>
+    </ol>
+    <p class="note">The full reference list and methods are in the final capstone report submitted on Canvas.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Abraham H. Cho · Master of Science in Big Data Analytics, San Diego State University Global Campus · BDA 600 Capstone Seminar, Fall 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=[["2023Q1",246],["2023Q2",291],["2023Q3",311],["2023Q4",316],["2024Q1",253],["2024Q2",307],["2024Q3",337],["2024Q4",346],["2025Q1",301],["2025Q2",310],["2025Q3",435],["2025Q4",212],["2026Q1",206],["2026Q2",289],["2026Q3",250]];
+  var svg=document.getElementById('heroChart'), NS='http://www.w3.org/2000/svg';
+  var W=600,H=260,L=34,R=8,T=18,B=34,max=500,n=d.length,bw=(W-L-R)/n;
+  function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+  [0,100,200,300,400,500].forEach(function(v){var y=T+(H-T-B)*(1-v/max);
+    el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'rgba(232,241,239,0.18)','stroke-width':1});
+    el('text',{x:L-6,y:y+4,'text-anchor':'end','font-size':11,fill:'rgba(232,241,239,0.7)','font-family':'IBM Plex Mono, monospace'},v)});
+  d.forEach(function(p,i){
+    var x=L+i*bw+3,h=(H-T-B)*p[1]/max,y=H-B-h,c='rgba(232,241,239,0.55)';
+    if(p[0]==='2025Q3')c='#8fe0bd'; if(p[0]==='2025Q4')c='#ff9aa0';
+    el('rect',{x:x,y:y,width:bw-6,height:h,rx:3,fill:c});
+    if(p[0]==='2025Q3'||p[0]==='2025Q4')el('text',{x:x+(bw-6)/2,y:y-6,'text-anchor':'middle','font-size':12,'font-weight':600,fill:c,'font-family':'IBM Plex Mono, monospace'},p[1]+'k');
+    if(p[0].slice(4)==='Q1')el('text',{x:x,y:H-B+18,'font-size':11,fill:'rgba(232,241,239,0.7)','font-family':'IBM Plex Mono, monospace'},p[0].slice(0,4));
+  });
+})();
+</script>
