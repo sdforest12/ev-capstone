@@ -1,0 +1,6 @@
+driver,ridge_abs,xgb_perm,arimax_p,rank_ridge,rank_xgb,rank_arimax,avg_rank
+vehicle_sales_saar,0.0908,0.3516,0.1054,1.0,1.0,2.0,1.3333
+gas_price,0.063,0.3305,0.0676,2.0,2.0,1.0,1.6667
+unemployment,0.059,0.0668,0.3547,3.0,5.0,3.0,3.6667
+auto_loan_rate,0.0279,0.1053,0.5805,4.0,4.0,4.0,4.0
+consumer_sentiment,0.0261,0.19,0.6345,5.0,3.0,5.0,4.3333

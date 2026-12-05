@@ -1,0 +1,9 @@
+model,MAPE_pct_all,RMSE_thousands_all,bias_pct_all,MAPE_pct_pre,RMSE_thousands_pre,bias_pct_pre,MAPE_pct_shock,RMSE_thousands_shock,bias_pct_shock
+Seasonal naive,23.1,82.7,11.6,6.8,26.3,-6.8,42.6,119.3,33.7
+Drift (2-yr avg growth),24.5,94.4,10.7,13.3,50.8,8.2,37.9,128.4,13.6
+Log-linear trend,42.2,141.1,38.2,11.6,45.0,5.8,78.9,203.4,77.0
+S-curve (logistic share),26.1,78.6,22.4,16.6,55.9,16.1,37.6,99.2,29.9
+ARIMAX,19.8,81.1,14.5,6.9,25.2,6.9,35.1,117.0,23.5
+Ridge,20.1,79.8,11.9,7.6,29.5,7.3,34.9,113.9,17.3
+XGBoost,20.1,78.3,8.5,12.4,41.9,6.6,29.4,106.7,10.7
+Neural network (own),24.6,89.8,10.7,11.6,40.1,4.6,40.3,125.8,18.1
